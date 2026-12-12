@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Su Bin Park · Innate Immunity Research</title>
+<meta name="description" content="Su Bin Park — Ph.D. student in Biomedical Science at GAIHST, Gachon University. Targeting the NLRP3 inflammasome in Parkinson's disease and acute lung injury.">
+<meta property="og:title" content="Su Bin Park · Innate Immunity Research">
+<meta property="og:description" content="Ph.D. student, GAIHST, Gachon University. Targeting the NLRP3 inflammasome — from molecular binding to disease models.">
+<meta property="og:image" content="profile.jpg">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23004c97'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='white' text-anchor='middle'%3ESB%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root {
+    /* Gachon University logo colors */
+    --blue: #004c97;
+    --blue-deep: #00305f;
+    --sky: #009ddc;
+    --bg: #ffffff;
+    --soft: #f4f7fb;
+    --card: #ffffff;
+    --text: #15202e;
+    --muted: #5b6878;
+    --line: #e2e8f0;
+    --tint: #e9f2fb;
+    --accent: var(--blue);
+  }
+  [data-theme="dark"] {
+    --bg: #0c1219;
+    --soft: #111a24;
+    --card: #15202c;
+    --text: #e7ecf2;
+    --muted: #97a6b7;
+    --line: #243140;
+    --tint: #142a42;
+    --accent: #5db6ee;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65; font-size: 16px; -webkit-font-smoothing: antialiased;
+    transition: background .2s, color .2s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  i { font-style: italic; }
+
+  [data-lang="en"] .ko { display: none !important; }
+  [data-lang="ko"] .en { display: none !important; }
+
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner { height: 64px; display: flex; align-items: center; gap: 28px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+  .brand:hover { text-decoration: none; }
+  .mono {
+    width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+    background: var(--blue); color: #fff; font-size: 13px; font-weight: 800; letter-spacing: .5px;
+  }
+  .links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; font-weight: 500; }
+  .links a { color: var(--muted); }
+  .links a:hover { color: var(--accent); text-decoration: none; }
+  .tools { display: flex; gap: 6px; }
+  .btn-sm {
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+    border-radius: 999px; height: 32px; min-width: 32px; padding: 0 10px;
+    font: 600 12px/1 inherit; cursor: pointer;
+  }
+  .btn-sm.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 72px 0 56px; }
+  .hero::before {
+    content: ""; position: absolute; right: -180px; top: -220px; width: 620px; height: 620px;
+    background: radial-gradient(circle, color-mix(in srgb, var(--sky) 22%, transparent) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 56px; align-items: center; position: relative; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    background: var(--tint); padding: 6px 12px; border-radius: 999px;
+  }
+  .eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sky); }
+  .hero h1 { font-size: 52px; line-height: 1.1; letter-spacing: -1.5px; margin: 18px 0 6px; }
+  .hero h1 small { display: block; font-size: 18px; font-weight: 500; letter-spacing: 0; color: var(--muted); margin-top: 8px; }
+  .tagline {
+    font-size: 26px; line-height: 1.35; font-weight: 700; letter-spacing: -.5px; margin: 26px 0 14px;
+  }
+  .tagline em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--blue), var(--sky));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  [data-theme="dark"] .tagline em { background: linear-gradient(90deg, #6fc3f5, #a8dcfa); -webkit-background-clip: text; background-clip: text; }
+  .lede { color: var(--muted); max-width: 600px; margin: 0 0 26px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
+    border-radius: 12px; font-weight: 600; font-size: 15px; border: 1px solid var(--line); color: var(--text); background: var(--card);
+  }
+  .btn:hover { text-decoration: none; border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.primary:hover { background: var(--blue-deep); color: #fff; }
+  .btn svg { width: 17px; height: 17px; }
+
+  .portrait { position: relative; justify-self: end; width: 300px; }
+  .portrait::before {
+    content: ""; position: absolute; inset: 18px -18px -18px 18px; border-radius: 22px;
+    background: linear-gradient(140deg, var(--blue), var(--sky));
+  }
+  .portrait img {
+    position: relative; display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover;
+    border-radius: 22px; background: #fff; box-shadow: 0 20px 40px -20px rgba(0,48,95,.45);
+  }
+  .affil {
+    position: relative; margin-top: 34px; font-size: 13px; color: var(--muted); line-height: 1.5;
+  }
+  .affil b { color: var(--text); display: block; font-size: 14px; }
+
+  /* stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px;
+    border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden;
+  }
+  .stat { padding: 22px 24px; border-left: 1px solid var(--line); }
+  .stat:first-child { border-left: 0; }
+  .stat .num { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: var(--accent); line-height: 1.1; }
+  .stat .lbl { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+  /* ---------- sections ---------- */
+  section.block { padding: 80px 0; }
+  section.alt { background: var(--soft); }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 36px; }
+  .sec-num { font-size: 13px; font-weight: 700; color: var(--sky); letter-spacing: 1px; }
+  .sec-head h2 { margin: 0; font-size: 32px; letter-spacing: -.8px; }
+  .sec-head p { margin: 0 0 0 auto; color: var(--muted); font-size: 14px; max-width: 380px; text-align: right; }
+
+  /* research map */
+  .hub {
+    max-width: 560px; margin: 0 auto; text-align: center; padding: 26px 28px;
+    border-radius: 20px; color: #fff;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue) 55%, var(--sky));
+    box-shadow: 0 18px 40px -22px rgba(0,76,151,.7);
+  }
+  .hub .k { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .8; font-weight: 600; }
+  .hub h3 { margin: 6px 0 6px; font-size: 24px; letter-spacing: -.4px; }
+  .hub p { margin: 0; opacity: .92; font-size: 15px; }
+  .branches { position: relative; height: 44px; max-width: 760px; margin: 0 auto; }
+  .branches::before { content: ""; position: absolute; left: 50%; top: 0; height: 22px; border-left: 2px solid var(--line); }
+  .branches::after {
+    content: ""; position: absolute; left: 16.6%; right: 16.6%; top: 22px; height: 22px;
+    border: 2px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0;
+  }
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .area {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px;
+    display: flex; flex-direction: column;
+  }
+  .area .ic {
+    width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+    background: var(--tint); color: var(--accent); margin-bottom: 14px;
+  }
+  .area .ic svg { width: 22px; height: 22px; }
+  .area h4 { margin: 0 0 6px; font-size: 18px; }
+  .area p { margin: 0 0 14px; color: var(--muted); font-size: 14.5px; }
+  .area .ev { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .area .ev b { color: var(--text); font-weight: 600; }
+  .area.minor { background: transparent; border-style: dashed; }
+
+  /* approach pipeline */
+  .pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; counter-reset: step; }
+  .step { position: relative; padding: 0 22px 0 0; }
+  .step .dot {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--blue); color: #fff; font-weight: 800; font-size: 15px; position: relative; z-index: 1;
+    box-shadow: 0 0 0 6px var(--soft);
+  }
+  .step:not(:last-child)::after {
+    content: ""; position: absolute; top: 21px; left: 44px; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--sky));
+  }
+  .step h4 { margin: 18px 0 4px; font-size: 17px; }
+  .step .q { color: var(--muted); font-size: 14px; margin: 0 0 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip {
+    font-size: 12.5px; padding: 4px 10px; border-radius: 8px; line-height: 1.5;
+    border: 1px solid var(--line); background: var(--card); color: var(--text);
+  }
+  .chip.hl { background: var(--tint); border-color: transparent; color: var(--accent); font-weight: 600; }
+
+  details.all { margin-top: 44px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+  details.all summary {
+    cursor: pointer; list-style: none; padding: 18px 22px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  }
+  details.all summary::-webkit-details-marker { display: none; }
+  details.all summary::after { content: "+"; margin-left: auto; font-size: 20px; color: var(--accent); }
+  details.all[open] summary::after { content: "–"; }
+  .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px 32px; padding: 4px 22px 24px; }
+  .skills b { display: block; font-size: 14px; margin-bottom: 8px; }
+
+  /* publications */
+  .pub {
+    display: grid; grid-template-columns: 86px 1fr; gap: 20px;
+    padding: 24px 0; border-top: 1px solid var(--line);
+  }
+  .pub:last-of-type { border-bottom: 1px solid var(--line); }
+  .pub .yr { font-size: 22px; font-weight: 800; color: var(--line); letter-spacing: -.5px; }
+  [data-theme="dark"] .pub .yr { color: #2f4054; }
+  .pub .title { font-weight: 700; font-size: 17px; line-height: 1.45; margin-bottom: 6px; }
+  .pub .authors { font-size: 14px; color: var(--muted); }
+  .pub .authors u { text-decoration: none; color: var(--text); font-weight: 700; border-bottom: 2px solid var(--sky); }
+  .pub .venue { font-size: 14px; margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .pub .venue .j { font-weight: 600; font-style: italic; }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .3px; padding: 3px 9px; border-radius: 6px;
+    background: var(--blue); color: #fff; margin-right: 8px; vertical-align: 2px;
+  }
+  .badge.rev { background: var(--tint); color: var(--accent); }
+  .pub-note { font-size: 13px; color: var(--muted); margin-top: 16px; }
+
+  /* experience */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .two h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--muted); margin: 0 0 18px; }
+  .tl { position: relative; padding-left: 26px; }
+  .tl::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+  .tl-item { position: relative; padding-bottom: 26px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -25px; top: 7px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg); border: 3px solid var(--line);
+  }
+  section.alt .tl-item::before { background: var(--soft); }
+  .tl-item.now::before { border-color: var(--sky); background: var(--sky); }
+  .tl-item .when { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .tl-item b { display: block; font-size: 16px; margin: 2px 0; }
+  .tl-item .meta { font-size: 14px; color: var(--muted); }
+
+  .grant {
+    margin-top: 40px; display: flex; gap: 20px; align-items: center;
+    padding: 22px 26px; border-radius: 18px; background: var(--card); border: 1px solid var(--line);
+    border-left: 5px solid var(--sky);
+  }
+  .grant .ic { flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; background: var(--tint); color: var(--accent); display: grid; place-items: center; }
+  .grant .ic svg { width: 24px; height: 24px; }
+  .grant .k { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--sky); }
+  .grant b { display: block; font-size: 17px; }
+  .grant .meta { font-size: 14px; color: var(--muted); }
+
+  /* contact */
+  .contact {
+    border-radius: 24px; padding: 48px; color: #fff; text-align: center;
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue) 60%, var(--sky));
+  }
+  .contact h2 { margin: 0 0 10px; font-size: 30px; letter-spacing: -.6px; }
+  .contact p { margin: 0 auto 24px; max-width: 560px; opacity: .9; }
+  .contact .cta { justify-content: center; }
+  .contact .btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); color: #fff; }
+  .contact .btn.primary { background: #fff; color: var(--blue); border-color: #fff; }
+  .contact .btn:hover { border-color: #fff; }
+
+  footer { padding: 28px 0 40px; color: var(--muted); font-size: 13px; text-align: center; }
+
+  /* reveal */
+  .rv-on .rv { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .rv-on .rv.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+  @media (max-width: 900px) {
+    .links { display: none; }
+    .tools { margin-left: auto; }
+    .hero { padding: 40px 0; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .wrap { padding: 0 18px; }
+    .hero-side { order: -1; display: flex; flex-direction: column; align-items: center; }
+    .portrait { width: 210px; }
+    .affil { text-align: center; }
+    .hero h1 { font-size: 40px; }
+    .tagline { font-size: 22px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    section.block { padding: 56px 0; }
+    .sec-head { flex-wrap: wrap; }
+    .sec-head p { margin: 0; text-align: left; flex-basis: 100%; }
+    .branches { display: none; }
+    .hub { margin-bottom: 20px; }
+    .areas, .two, .skills { grid-template-columns: 1fr; }
+    .pipe { grid-template-columns: 1fr; gap: 28px; }
+    .step { padding: 0 0 0 64px; }
+    .step .dot { position: absolute; left: 0; top: 0; }
+    .step h4 { margin-top: 8px; }
+    .step:not(:last-child)::after { top: 44px; bottom: -28px; left: 21px; right: auto; width: 2px; height: auto; background: linear-gradient(var(--blue), var(--sky)); }
+    .pub { grid-template-columns: 1fr; gap: 4px; }
+    .contact { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top"><span class="mono">SB</span><span class="en">Su Bin Park</span><span class="ko">박수빈</span></a>
+    <div class="links">
+      <a href="#research"><span class="en">Research</span><span class="ko">연구</span></a>
+      <a href="#approach"><span class="en">Approach</span><span class="ko">연구 방법</span></a>
+      <a href="#publications"><span class="en">Publications</span><span class="ko">논문</span></a>
+      <a href="#background"><span class="en">Background</span><span class="ko">이력</span></a>
+      <a href="#contact"><span class="en">Contact</span><span class="ko">연락처</span></a>
+    </div>
+    <div class="tools">
+      <button class="btn-sm on" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="btn-sm" id="btn-ko" onclick="setLang('ko')">KO</button>
+      <button class="btn-sm" id="btn-theme" onclick="toggleTheme()" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow"><span class="en">Ph.D. Student · Biomedical Science · Gachon University</span><span class="ko">가천대학교 의생명과학과 박사과정</span></span>
+        <h1>
+          <span class="en">Su Bin Park</span><span class="ko">박수빈</span>
+          <small><span class="en">박수빈</span><span class="ko">Su Bin Park</span></small>
+        </h1>
+        <p class="tagline">
+          <span class="en">Targeting the <em>NLRP3 inflammasome</em> — from molecular binding to disease models.</span>
+          <span class="ko"><em>NLRP3 인플라마좀</em>을 표적으로, 분자 결합에서 질환 모델까지.</span>
+        </p>
+        <p class="lede">
+          <span class="en">I study how innate immune signaling drives neurodegeneration and lung injury, and how to switch it off. My work links compound–target binding to cellular mechanism and in vivo efficacy, with a focus on Parkinson's disease and acute lung injury.</span>
+          <span class="ko">선천면역 신호가 어떻게 신경 퇴행과 폐 손상을 일으키는지, 그리고 이를 어떻게 억제할 수 있는지 연구합니다. 후보 물질과 표적 단백질의 결합부터 세포 수준의 기전, 동물 모델에서의 효능까지 하나로 연결하며, 파킨슨병과 급성 폐손상에 집중하고 있습니다.</span>
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="mailto:pot9383@gachon.ac.kr">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span class="en">Email me</span><span class="ko">이메일 보내기</span>
+          </a>
+          <a class="btn" href="https://orcid.org/0009-0006-6136-8556" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10" opacity=".15"/><path d="M8.3 7.4a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8ZM7.6 10.2h1.4v6.6H7.6v-6.6Zm3.3 0h3c2.2 0 3.5 1.5 3.5 3.3 0 1.9-1.4 3.3-3.5 3.3h-3v-6.6Zm1.4 1.2v4.2h1.5c1.4 0 2.2-.9 2.2-2.1s-.8-2.1-2.2-2.1h-1.5Z"/></svg>
+            ORCID
+          </a>
+          <a class="btn" href="#publications">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>
+            <span class="en">Publications</span><span class="ko">논문 보기</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="portrait"><img src="profile.jpg" alt="Su Bin Park"></div>
+        <div class="affil">
+          <b><span class="en">Innate Immunity Drug Discovery Lab</span><span class="ko">선천면역신약개발연구실</span></b>
+          <span class="en">Gachon Advanced Institute for Health Sciences &amp; Technology (GAIHST), Gachon University</span>
+          <span class="ko">가천대학교 가천융합의과학원(GAIHST)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats rv">
+      <div class="stat"><div class="num">4</div><div class="lbl"><span class="en">Peer-reviewed publications</span><span class="ko">학술지 논문</span></div></div>
+      <div class="stat"><div class="num">3</div><div class="lbl"><span class="en">First-author papers</span><span class="ko">제1저자 논문</span></div></div>
+      <div class="stat"><div class="num">PI</div><div class="lbl"><span class="en">NRF-funded research grant</span><span class="ko">한국연구재단 과제 연구책임자</span></div></div>
+      <div class="stat"><div class="num">8</div><div class="lbl"><span class="en">In vivo disease models</span><span class="ko">동물 질환 모델 경험</span></div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= RESEARCH ================= -->
+<section class="block alt" id="research">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2><span class="en">Research</span><span class="ko">연구 분야</span></h2>
+      <p><span class="en">One innate immune hub, several diseases it fuels.</span><span class="ko">하나의 선천면역 허브, 그리고 그것이 일으키는 여러 질환.</span></p>
+    </div>
+
+    <div class="hub rv">
+      <div class="k"><span class="en">Core question</span><span class="ko">핵심 질문</span></div>
+      <h3><span class="en">Innate immunity &amp; the NLRP3 inflammasome</span><span class="ko">선천면역과 NLRP3 인플라마좀</span></h3>
+      <p><span class="en">How is inflammasome signaling switched on in disease, and which molecules can directly block it?</span><span class="ko">질환에서 인플라마좀 신호는 어떻게 켜지고, 어떤 물질이 이를 직접 차단할 수 있을까?</span></p>
+    </div>
+    <div class="branches"></div>
+
+    <div class="areas">
+      <div class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9.5 4a3 3 0 0 0-3 3v.2A3 3 0 0 0 4.5 12a3 3 0 0 0 2 5 3 3 0 0 0 5.5 1.5V5.5A2.5 2.5 0 0 0 9.5 4Z"/><path d="M14.5 4a3 3 0 0 1 3 3v.2a3 3 0 0 1 2 4.8 3 3 0 0 1-2 5 3 3 0 0 1-5.5 1.5"/></svg></div>
+        <h4><span class="en">Parkinson's disease</span><span class="ko">파킨슨병</span></h4>
+        <p><span class="en">Neuroinflammation and dopaminergic neuron protection — testing natural-product candidates in C. elegans and MPTP mouse models.</span><span class="ko">신경염증과 도파민성 신경세포 보호. 천연물 후보를 예쁜꼬마선충과 MPTP 마우스 모델에서 검증합니다.</span></p>
+        <div class="ev"><b>Nutrients</b> 2026 · <b>Innov Acupunct Med</b> 2026 · <span class="en">M.S. thesis</span><span class="ko">석사 학위논문</span></div>
+      </div>
+      <div class="area rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v8M12 11c-2 0-3 1-3 3v1"/><path d="M12 11c2 0 3 1 3 3v1"/><path d="M8 7C5 7 3 11 3 15c0 3 1 5 3 5s3-2 3-5"/><path d="M16 7c3 0 5 4 5 8 0 3-1 5-3 5s-3-2-3-5"/></svg></div>
+        <h4><span class="en">Acute lung injury</span><span class="ko">급성 폐손상</span></h4>
+        <p><span class="en">Neutrophil effector functions, ER stress and redox signaling as drivers of inflammatory lung damage.</span><span class="ko">호중구 작용, 소포체 스트레스, 산화환원 신호가 어떻게 염증성 폐 손상을 일으키는지 연구합니다.</span></p>
+        <div class="ev"><b>Free Radic Biol Med</b> 2026 · <span class="en">First author</span><span class="ko">제1저자</span></div>
+      </div>
+      <div class="area minor rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <h4><span class="en">Chronic inflammatory disease</span><span class="ko">만성 염증 질환</span></h4>
+        <p><span class="en">The inflammasome–NETosis axis in atherosclerosis, plus inflammatory bowel and skin disease models.</span><span class="ko">동맥경화의 인플라마좀–NETosis 축, 그리고 염증성 장질환·피부질환 모델.</span></p>
+        <div class="ev"><b>Innov Acupunct Med</b> 2025 · <span class="en">First author</span><span class="ko">제1저자</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="block" id="approach">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2><span class="en">Approach</span><span class="ko">연구 방법</span></h2>
+      <p><span class="en">From a candidate molecule to in vivo evidence, end to end.</span><span class="ko">후보 물질에서 생체 내 근거까지, 전 과정을 직접 수행합니다.</span></p>
+    </div>
+
+    <div class="pipe">
+      <div class="step rv">
+        <div class="dot">1</div>
+        <h4><span class="en">Predict</span><span class="ko">예측</span></h4>
+        <p class="q"><span class="en">Will it bind, and is it drug-like?</span><span class="ko">결합할까? 약물로 쓸 만할까?</span></p>
+        <div class="chips"><span class="chip hl">Molecular docking</span><span class="chip hl">ADME/T prediction</span></div>
+      </div>
+      <div class="step rv">
+        <div class="dot">2</div>
+        <h4><span class="en">Confirm engagement</span><span class="ko">결합 확인</span></h4>
+        <p class="q"><span class="en">Does it engage the target in cells?</span><span class="ko">세포 안에서 표적에 실제로 결합할까?</span></p>
+        <div class="chips"><span class="chip hl">NanoBRET</span><span class="chip hl">CETSA</span><span class="chip">Western blot / IP</span></div>
+      </div>
+      <div class="step rv">
+        <div class="dot">3</div>
+        <h4><span class="en">Dissect mechanism</span><span class="ko">기전 규명</span></h4>
+        <p class="q"><span class="en">What happens downstream, in relevant cells?</span><span class="ko">관련 세포에서 하위 신호는 어떻게 바뀔까?</span></p>
+        <div class="chips"><span class="chip hl">Primary cells</span><span class="chip hl">hiPSC</span><span class="chip">3D skin model</span><span class="chip">Flow cytometry</span><span class="chip">siRNA · cloning</span></div>
+      </div>
+      <div class="step rv">
+        <div class="dot">4</div>
+        <h4><span class="en">Validate in vivo</span><span class="ko">생체 내 검증</span></h4>
+        <p class="q"><span class="en">Does it work in disease?</span><span class="ko">실제 질환 모델에서도 효과가 있을까?</span></p>
+        <div class="chips"><span class="chip hl">KO mouse lines</span><span class="chip hl">8 disease models</span><span class="chip">IHC / IF</span><span class="chip">Confocal</span></div>
+      </div>
+    </div>
+
+    <details class="all rv">
+      <summary>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span class="en">Full list of techniques</span><span class="ko">전체 기술 목록 보기</span>
+      </summary>
+      <div class="skills">
+        <div>
+          <b><span class="en">Cell culture</span><span class="ko">세포 배양</span></b>
+          <div class="chips">
+            <span class="chip">hiPSC</span><span class="chip">Primary microglia</span><span class="chip">BMDM</span><span class="chip">Human PBMC</span><span class="chip">NHDF</span><span class="chip">NHEK</span>
+            <span class="chip">A549</span><span class="chip">HEK293/T</span><span class="chip">THP-1</span><span class="chip">RAW 264.7</span>
+            <span class="chip">SH-SY5Y</span><span class="chip">BE(2)-M17</span><span class="chip">K562</span><span class="chip">SK-N-SH</span><span class="chip">C2C12</span>
+          </div>
+        </div>
+        <div>
+          <b><span class="en">3D tissue models</span><span class="ko">3D 조직 모델</span></b>
+          <div class="chips"><span class="chip">3D skin model</span></div>
+        </div>
+        <div>
+          <b><span class="en">Drug discovery &amp; target engagement</span><span class="ko">신약 후보 평가 · 표적 결합 분석</span></b>
+          <div class="chips"><span class="chip">Molecular docking</span><span class="chip">NanoBRET</span><span class="chip">CETSA</span><span class="chip">ADME/T prediction</span></div>
+        </div>
+        <div>
+          <b><span class="en">Molecular techniques</span><span class="ko">분자생물학 기법</span></b>
+          <div class="chips">
+            <span class="chip">ELISA</span><span class="chip">Western blot / IP</span><span class="chip">Real-time PCR</span>
+            <span class="chip">Bacterial cloning</span><span class="chip">Transfection / Infection</span><span class="chip">siRNA knockdown</span>
+          </div>
+        </div>
+        <div>
+          <b><span class="en">Cytometry &amp; imaging</span><span class="ko">세포 분석 · 이미징</span></b>
+          <div class="chips">
+            <span class="chip">Cell sorting</span><span class="chip">Flow cytometry</span><span class="chip">NK cell cytotoxicity assay</span>
+            <span class="chip">H&amp;E</span><span class="chip">IHC / IF</span><span class="chip">Cryosectioning</span><span class="chip">Confocal microscopy</span>
+          </div>
+        </div>
+        <div>
+          <b><span class="en">Animal models</span><span class="ko">동물 모델</span></b>
+          <div class="chips">
+            <span class="chip">KO mouse breeding &amp; genotyping</span><span class="chip">Rat models</span>
+            <span class="chip">Parkinson's disease</span><span class="chip">Acute lung injury</span><span class="chip">IBD</span>
+            <span class="chip">Arthritis</span><span class="chip">Sarcopenia</span>
+            <span class="chip">Atopic dermatitis</span><span class="chip">Psoriasis</span><span class="chip">Gout</span>
+          </div>
+        </div>
+        <div>
+          <b><span class="en">Software</span><span class="ko">소프트웨어</span></b>
+          <div class="chips"><span class="chip">GraphPad Prism</span><span class="chip">ImageJ</span><span class="chip">SnapGene</span><span class="chip">EndNote</span><span class="chip">MS Office</span></div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PUBLICATIONS ================= -->
+<section class="block alt" id="publications">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2><span class="en">Publications</span><span class="ko">논문</span></h2>
+      <p><span class="en">Full record on <a href="https://orcid.org/0009-0006-6136-8556" target="_blank" rel="noopener">ORCID</a>.</span><span class="ko">전체 목록은 <a href="https://orcid.org/0009-0006-6136-8556" target="_blank" rel="noopener">ORCID</a>에서 볼 수 있습니다.</span></p>
+    </div>
+
+    <div class="pub rv">
+      <div class="yr">2026</div>
+      <div>
+        <div class="title"><span class="badge">1st author</span><span class="badge rev">Review</span>Endoplasmic reticulum stress, redox signaling, and neutrophil effector functions in chronic lung diseases: Evidence and research priorities</div>
+        <div class="authors"><u>Park SB</u>, Yook TH, Rashid MMU, Lee K, Kim JU, Kim DY, Kim MH, Jang JY*, Yang G*</div>
+        <div class="venue"><span class="j">Free Radical Biology and Medicine</span><span>257: 315–330</span><a href="https://doi.org/10.1016/j.freeradbiomed.2026.10.014" target="_blank" rel="noopener">DOI ↗</a></div>
+      </div>
+    </div>
+
+    <div class="pub rv">
+      <div class="yr">2026</div>
+      <div>
+        <div class="title"><span class="badge">1st author</span>Neuroprotective effects of distilled extract of <i>Zanthoxylum piperitum</i> in Parkinson's disease models</div>
+        <div class="authors"><u>Park SB</u>†, Gong J†, Yang G†, Baek YE, Khan A, Yook TH, Jang JY*, Kim JU*</div>
+        <div class="venue"><span class="j">Nutrients</span><span>18(14): 2350</span><a href="https://doi.org/10.3390/nu18142350" target="_blank" rel="noopener">DOI ↗</a></div>
+      </div>
+    </div>
+
+    <div class="pub rv">
+      <div class="yr">2026</div>
+      <div>
+        <div class="title">Neuroprotective effects of the Calculus Bovis–Fel Ursi–Moschus formulation in experimental models of Parkinson's disease</div>
+        <div class="authors">Baek YE†, Gong J†, Yang G†, <u>Park SB</u>, Khan A, Kim JU, Yook TH*, Jang JY*</div>
+        <div class="venue"><span class="j">Innovations in Acupuncture and Medicine</span><span>19: 28</span><a href="https://doi.org/10.1186/s44424-026-00076-w" target="_blank" rel="noopener">DOI ↗</a></div>
+      </div>
+    </div>
+
+    <div class="pub rv">
+      <div class="yr">2025</div>
+      <div>
+        <div class="title"><span class="badge">1st author</span><span class="badge rev">Review</span>The inflammasome–NETosis axis: A critical pathway in atherosclerosis pathogenesis and therapeutic targeting</div>
+        <div class="authors"><u>Park SB</u>, Lee DH, Kim SY, So HS, Sung JE, Lee K, Yang G</div>
+        <div class="venue"><span class="j">Innovations in Acupuncture and Medicine</span><span>18: 12</span><a href="https://doi.org/10.1186/s44424-025-00014-2" target="_blank" rel="noopener">DOI ↗</a></div>
+      </div>
+    </div>
+
+    <p class="pub-note">† equal contribution · * corresponding author</p>
+  </div>
+</section>
+
+<!-- ================= BACKGROUND ================= -->
+<section class="block" id="background">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2><span class="en">Background</span><span class="ko">이력</span></h2>
+    </div>
+
+    <div class="two">
+      <div class="rv">
+        <h3><span class="en">Education</span><span class="ko">학력</span></h3>
+        <div class="tl">
+          <div class="tl-item now">
+            <div class="when">2026.09 – <span class="en">present</span><span class="ko">현재</span></div>
+            <b><span class="en">Ph.D., Biomedical Science</span><span class="ko">의생명과학과 박사과정</span></b>
+            <div class="meta"><span class="en">Department of Biomedical Science, GAIHST, Gachon University · Advisor: Gabsik Yang</span><span class="ko">가천대학교 가천융합의과학원(GAIHST) 의생명과학과 · 지도교수: 양갑식</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="when">2024.03 – 2026.02</div>
+            <b><span class="en">M.S., Korean Medicine</span><span class="ko">한의학 석사</span></b>
+            <div class="meta"><span class="en">College of Korean Medicine, Woosuk University · Advisor: Gabsik Yang</span><span class="ko">우석대학교 한의과대학 · 지도교수: 양갑식</span></div>
+            <div class="meta" style="margin-top:4px"><span class="en">Thesis:</span><span class="ko">학위논문:</span> <i>Dopaminergic neuroprotective effects of tryptanthrin via modulation of the Keap1/Nrf2/ARE pathway in Parkinson's disease models</i></div>
+          </div>
+          <div class="tl-item">
+            <div class="when">2018.03 – 2023.02</div>
+            <b><span class="en">B.S., Food Science and Biotechnology</span><span class="ko">식품생명공학과 학사</span></b>
+            <div class="meta"><span class="en">Woosuk University</span><span class="ko">우석대학교</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <h3><span class="en">Research experience</span><span class="ko">연구 경력</span></h3>
+        <div class="tl">
+          <div class="tl-item">
+            <div class="when">2026.03 – 2026.08</div>
+            <b><span class="en">Master's Researcher</span><span class="ko">석사 연구원</span></b>
+            <div class="meta"><span class="en">Lee Gil Ya Cancer and Diabetes Institute (LCDI), Gachon University</span><span class="ko">가천대학교 이길여암당뇨연구원(LCDI)</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="when">2023.05 – 2024.02</div>
+            <b><span class="en">Research Intern</span><span class="ko">연구 인턴</span></b>
+            <div class="meta"><span class="en">Clinical Pharmacology Lab, College of Korean Medicine, Woosuk University</span><span class="ko">우석대학교 한의과대학 임상약리학연구실</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="when">2021.03 – 2022.06</div>
+            <b><span class="en">Undergraduate Researcher</span><span class="ko">학부 연구생</span></b>
+            <div class="meta"><span class="en">Pharmacognosy Lab (founding member), College of Pharmacy, Woosuk University</span><span class="ko">우석대학교 약학대학 생약학연구실 (창립 멤버)</span></div>
+          </div>
+          <div class="tl-item">
+            <div class="when">2019.09 – 2021.02</div>
+            <b><span class="en">Undergraduate Researcher</span><span class="ko">학부 연구생</span></b>
+            <div class="meta"><span class="en">Functional Food Evaluation Lab, Woosuk University</span><span class="ko">우석대학교 기능성식품평가연구실</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grant rv">
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></div>
+      <div>
+        <div class="k"><span class="en">Research grant · Principal Investigator</span><span class="ko">연구과제 · 연구책임자</span></div>
+        <b><span class="en">National Research Foundation of Korea</span><span class="ko">한국연구재단</span></b>
+        <div class="meta">2024 · RS-2024-00463954 · <span class="en">Awarded as a master's student</span><span class="ko">석사과정 중 선정</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="block alt" id="contact" style="padding-top:64px">
+  <div class="wrap">
+    <div class="contact rv">
+      <h2><span class="en">Let's talk science</span><span class="ko">함께 이야기해요</span></h2>
+      <p><span class="en">I'm always happy to discuss inflammasome biology, target engagement assays, or potential collaborations.</span><span class="ko">인플라마좀 연구, 표적 결합 분석, 공동연구에 관한 이야기라면 언제든 환영합니다.</span></p>
+      <div class="cta">
+        <a class="btn primary" href="mailto:pot9383@gachon.ac.kr">pot9383@gachon.ac.kr</a>
+        <a class="btn" href="https://orcid.org/0009-0006-6136-8556" target="_blank" rel="noopener">ORCID 0009-0006-6136-8556</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Su Bin Park · <span class="en">Innate Immunity Drug Discovery Lab, GAIHST, Gachon University</span><span class="ko">가천대학교 가천융합의과학원 선천면역신약개발연구실</span></div>
+</footer>
+
+<script>
+  function setLang(l) {
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+    document.getElementById('btn-en').classList.toggle('on', l === 'en');
+    document.getElementById('btn-ko').classList.toggle('on', l === 'ko');
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    document.getElementById('btn-theme').textContent = t === 'dark' ? '☀' : '☾';
+  }
+  function toggleTheme() {
+    var t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  (function () {
+    var l, t;
+    try { l = localStorage.getItem('lang'); t = localStorage.getItem('theme'); } catch (e) {}
+    setLang(l || 'en');
+    applyTheme(t || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+
+    var els = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+    document.documentElement.classList.add('rv-on');
+    function reveal() {
+      var h = window.innerHeight || document.documentElement.clientHeight;
+      els = els.filter(function (e) {
+        if (e.getBoundingClientRect().top < h * 0.92) { e.classList.add('in'); return false; }
+        return true;
+      });
+      if (!els.length) window.removeEventListener('scroll', reveal);
+    }
+    window.addEventListener('scroll', reveal, { passive: true });
+    window.addEventListener('resize', reveal);
+    reveal();
+    setTimeout(function () { els.forEach(function (e) { e.classList.add('in'); }); }, 4000);
+  })();
+</script>
+</body>
+</html>
